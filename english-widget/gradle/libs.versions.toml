@@ -1,6 +1,6 @@
 # 버전 기준: 2026-12-20 확인 (developer.android.com 릴리스 노트, Maven Central)
 [versions]
-agp = "9.6.0"
+agp = "9.5.3"
 kotlin = "2.5.0"
 serialization = "1.13.0"
 coroutines = "1.11.0"
