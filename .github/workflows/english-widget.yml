@@ -95,6 +95,23 @@ jobs:
           path: ${{ runner.temp }}/apk/*.apk
           retention-days: 30
 
+      - name: 화면 스크린샷 (Robolectric)
+        id: shots
+        if: always() && steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          ./gradlew :app:testDebugUnitTest --tests '*ScreenshotTest*' --no-daemon 2>&1 | tee "$OUT/screenshot.log"
+          mkdir -p "$OUT/screenshots" && cp app/build/screenshots/*.png "$OUT/screenshots/"
+
+      - name: 스크린샷 업로드 (Actions 아티팩트)
+        if: always() && steps.shots.outcome != 'skipped'
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-${{ github.run_number }}
+          path: ${{ env.OUT }}/screenshots/*.png
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: 요약 작성
         if: always()
         env:
@@ -102,6 +119,7 @@ jobs:
           R_CORE: ${{ steps.core.outcome }}
           R_BUILD: ${{ steps.build.outcome }}
           R_APK: ${{ steps.apk.outcome }}
+          R_SHOTS: ${{ steps.shots.outcome }}
           APK_NAME: ${{ steps.apk.outputs.name }}
         run: |
           {
@@ -119,6 +137,7 @@ jobs:
             echo "| core 테스트 | ${R_CORE} |"
             echo "| APK 빌드 | ${R_BUILD} |"
             echo "| 릴리스 서명·업로드 | ${R_APK:-skipped} |"
+            echo "| 스크린샷 | ${R_SHOTS:-skipped} |"
             echo ""
             if [ -n "$APK_NAME" ]; then echo "APK: \`${APK_NAME}\` (Actions 실행 화면 아래 Artifacts에서 받기)"; fi
             if [ "$HAS_KEYSTORE" != "true" ]; then echo "⚠️ 서명 키 Secrets가 없어 릴리스 APK를 만들지 않았습니다."; fi
