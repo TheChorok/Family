@@ -260,6 +260,9 @@ private fun FeedbackView(f: TodayView.Feedback) {
                     style = TextStyle(color = WColor.text, fontSize = 18.sp, fontWeight = FontWeight.Bold),
                     maxLines = 2,
                 )
+                if (!f.correct) {
+                    Text("고른 답: ${f.chosen}", style = TextStyle(color = WColor.sub, fontSize = 13.sp), maxLines = 1)
+                }
             }
         }
         Spacer(GlanceModifier.height(4.dp))
@@ -339,10 +342,12 @@ private fun RestView(view: HomeView) {
 
 @Composable
 private fun WeekStrip(w: WeekSummary) {
+    // Glance는 한 줄에 최대 10개까지만 그리므로 간격용 Spacer 없이 6칸만 넣음
     Row(modifier = GlanceModifier.fillMaxWidth()) {
         w.days.forEachIndexed { i, d ->
-            if (i > 0) Spacer(GlanceModifier.width(3.dp))
-            DayCell(i, d, GlanceModifier.defaultWeight())
+            Box(modifier = GlanceModifier.defaultWeight().padding(horizontal = 1.5.dp)) {
+                DayCell(i, d, GlanceModifier.fillMaxWidth())
+            }
         }
     }
 }
