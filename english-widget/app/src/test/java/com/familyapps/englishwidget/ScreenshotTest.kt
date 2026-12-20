@@ -160,8 +160,10 @@ class ScreenshotTest {
         setState(sundayState())
         compose.setContent { AppTheme { SpendScreen(onBack = {}) } }
         compose.onNodeWithText("간식 1개").performClick()
+        // 입력칸 커서 깜박임 때문에 '대기 완료'가 오지 않으므로 시계를 직접 진행
+        compose.mainClock.autoAdvance = false
         compose.onNodeWithText("🔒 부모님 확인 후 사용하기").performClick()
-        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1_000)
         captureScreenRoboImage("$out/app_4_spend_pin.png")
     }
 

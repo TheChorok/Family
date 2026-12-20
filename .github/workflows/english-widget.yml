@@ -100,8 +100,12 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         continue-on-error: true
         run: |
+          set +o pipefail
           ./gradlew :app:testDebugUnitTest --tests '*ScreenshotTest*' --no-daemon 2>&1 | tee "$OUT/screenshot.log"
-          mkdir -p "$OUT/screenshots" && cp app/build/screenshots/*.png "$OUT/screenshots/"
+          rc=${PIPESTATUS[0]}
+          mkdir -p "$OUT/screenshots"
+          cp app/build/screenshots/*.png "$OUT/screenshots/" 2>/dev/null || true
+          exit $rc
 
       - name: 스크린샷 업로드 (Actions 아티팩트)
         if: always() && steps.shots.outcome != 'skipped'
