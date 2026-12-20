@@ -1,0 +1,6 @@
+== level1.json (레벨 1 (초2 수준)) 단어 24 / 표현 12 → 12일치
+== level2.json (레벨 2 (초5 수준)) 단어 24 / 표현 12 → 12일치
+  [경고] phrases[1] l2-p-002: 예문에 'look for' 원형이 없음 (활용형이면 무시) → I am looking for my cat.
+  [경고] phrases[7] l2-p-008: 예문에 'wake up' 원형이 없음 (활용형이면 무시) → I woke up at six this morning.
+  [경고] phrases[11] l2-p-012: 예문에 'be good at' 원형이 없음 (활용형이면 무시) → She is good at swimming.
+결과: 통과

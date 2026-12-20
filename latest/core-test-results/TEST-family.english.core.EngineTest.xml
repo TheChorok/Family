@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="family.english.core.EngineTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-20T13:38:04.421Z" hostname="runnervmee2he" time="0.257">
+  <properties/>
+  <testcase name="오답이면 적립 없음, 결과 화면에 정답 표시" classname="family.english.core.EngineTest" time="0.107"/>
+  <testcase name="일요일 설치는 다음 주부터, 지난 주는 정산 대상 아님" classname="family.english.core.EngineTest" time="0.041"/>
+  <testcase name="보기는 정답 포함 4개, 날짜별로 고정" classname="family.english.core.EngineTest" time="0.008"/>
+  <testcase name="월요일 설치는 첫 주도 보너스 인정" classname="family.english.core.EngineTest" time="0.012"/>
+  <testcase name="폰을 오래 안 켜도 밀린 주를 모두 정산" classname="family.english.core.EngineTest" time="0.01"/>
+  <testcase name="적립금 사용과 잔액 부족" classname="family.english.core.EngineTest" time="0.012"/>
+  <testcase name="일부만 푼 날은 미완료, 안 푼 문항은 다음 날 앞쪽으로" classname="family.english.core.EngineTest" time="0.004"/>
+  <testcase name="시계를 되돌리면 잠기고 부모가 해제" classname="family.english.core.EngineTest" time="0.004"/>
+  <testcase name="만점 개근 주는 5000원" classname="family.english.core.EngineTest" time="0.011"/>
+  <testcase name="놓친 날은 블라인드, 진도는 다음 날로 밀림" classname="family.english.core.EngineTest" time="0.007"/>
+  <testcase name="주 중간 설치는 첫 주 보너스 없음" classname="family.english.core.EngineTest" time="0.006"/>
+  <testcase name="금액 변경은 이후 적립분부터" classname="family.english.core.EngineTest" time="0.007"/>
+  <testcase name="단어장을 다 돌면 처음부터 반복하고 안내" classname="family.english.core.EngineTest" time="0.007"/>
+  <testcase name="단어장 교체 시 진도는 단어장별로 따로" classname="family.english.core.EngineTest" time="0.004"/>
+  <testcase name="토요일을 놓치면 일요일 0시 이후 정산" classname="family.english.core.EngineTest" time="0.006"/>
+  <testcase name="중복 탭, 지난 날짜, 확인 전 다음 문제는 무시" classname="family.english.core.EngineTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

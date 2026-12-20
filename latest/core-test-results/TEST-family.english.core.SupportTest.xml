@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="family.english.core.SupportTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T13:38:04.681Z" hostname="runnervmee2he" time="0.064">
+  <properties/>
+  <testcase name="자정 계산은 한국 시간 기준" classname="family.english.core.SupportTest" time="0.001"/>
+  <testcase name="백업 왕복" classname="family.english.core.SupportTest" time="0.037"/>
+  <testcase name="앱 단어장 파일 형식 검사" classname="family.english.core.SupportTest" time="0.014"/>
+  <testcase name="비밀번호 5번 틀리면 5분 잠금" classname="family.english.core.SupportTest" time="0.006"/>
+  <testcase name="비밀번호와 복구 코드 확인" classname="family.english.core.SupportTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
