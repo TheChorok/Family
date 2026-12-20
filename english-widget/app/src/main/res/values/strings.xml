@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">오늘의 영어</string>
+    <string name="widget_label">오늘의 영어 3문제</string>
+    <string name="widget_description">홈 화면에서 바로 오늘의 영어 3문제를 풀어요</string>
+</resources>
